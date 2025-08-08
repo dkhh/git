@@ -1,0 +1,129 @@
+/* 全局样式 */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+    background-color: #f4f4f4;
+    color: #333;
+}
+
+/* 页眉 */
+header {
+    background-color: #0078D4;
+    color: #ffffff;
+    padding: 1rem 0;
+    text-align: center;
+    border-bottom: #005A9E 4px solid;
+}
+
+header h1 {
+    margin: 0;
+    font-size: 2rem;
+}
+
+/* 布局容器 */
+.container {
+    display: flex;
+    margin: 15px;
+}
+
+/* 侧边导航栏 */
+.sidebar {
+    width: 220px;
+    flex-shrink: 0;
+    background: #ffffff;
+    padding: 20px;
+    border-right: 1px solid #ddd;
+    border-radius: 5px;
+    height: fit-content;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar ul li a {
+    color: #0078D4;
+    text-decoration: none;
+    padding: 10px 15px;
+    display: block;
+    border-radius: 4px;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+.sidebar ul li a:hover {
+    background-color: #f0f0f0;
+    color: #005A9E;
+}
+
+/* 主内容区 */
+main {
+    flex-grow: 1;
+    padding: 0 20px;
+}
+
+main section {
+    background: #ffffff;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 5px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+main h2 {
+    color: #0078D4;
+    border-bottom: 2px solid #f0f0f0;
+    padding-bottom: 10px;
+    margin-top: 0;
+}
+
+/* 代码块 */
+pre {
+    background-color: #2d2d2d; /* 代码块深色背景 */
+    color: #f8f8f2;           /* 对比色亮文字 */
+    padding: 15px;
+    border-radius: 5px;
+    overflow-x: auto;        /* 代码过长时允许横向滚动 */
+    position: relative;
+}
+
+code {
+    font-family: "Consolas", "Monaco", "Menlo", monospace;
+    font-size: 0.95rem;
+}
+
+/* 页脚 */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 20px;
+    background-color: #333;
+    color: #fff;
+}
+
+/* 复制按钮 */
+.copy-btn {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    padding: 5px 10px;
+    background-color: #0078D4;
+    color: white;
+    border: none;
+    border-radius: 3px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    opacity: 0; /* Initially hidden */
+    transition: opacity 0.3s ease-in-out;
+}
+
+pre:hover .copy-btn {
+    opacity: 1; /* Show on hover */
+}
+
+.copy-btn:hover {
+    background-color: #005A9E;
+}

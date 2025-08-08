@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MS SQL 语句教程</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>MS SQL 语句教程</h1>
+    </header>
+
+    <div class="container">
+        <nav class="sidebar">
+            <ul>
+                <li><a href="#select">SELECT 语句</a></li>
+                <li><a href="#insert">INSERT 语句</a></li>
+                <li><a href="#update">UPDATE 语句</a></li>
+                <li><a href="#delete">DELETE 语句</a></li>
+                <li><a href="#where">WHERE 子句</a></li>
+                <li><a href="#join">JOIN 子句</a></li>
+            </ul>
+        </nav>
+
+        <main>
+            <section id="intro">
+                <h2>简介</h2>
+                <p>欢迎来到 MS SQL 语句入门教程。本网站旨在为初学者提供一个清晰、简洁的 SQL 学习指南。</p>
+            </section>
+
+            <section id="select">
+                <h2>SELECT 语句</h2>
+                <p><code>SELECT</code> 语句用于从数据库中查询数据。您可以指定要检索的列，并从一个或多个表中获取数据。</p>
+                <p><strong>基本语法：</strong></p>
+                <pre><button class="copy-btn">复制</button><code>SELECT column1, column2, ...
+FROM table_name;</code></pre>
+                <p><strong>示例：</strong> 从 `Customers` 表中选择 `CustomerName` 和 `City` 列。</p>
+                <pre><button class="copy-btn">复制</button><code>SELECT CustomerName, City FROM Customers;</code></pre>
+            </section>
+
+            <section id="insert">
+                <h2>INSERT INTO 语句</h2>
+                <p><code>INSERT INTO</code> 语句用于向数据库表中添加新记录。</p>
+                <p><strong>基本语法：</strong></p>
+                <pre><button class="copy-btn">复制</button><code>INSERT INTO table_name (column1, column2, column3, ...)
+VALUES (value1, value2, value3, ...);</code></pre>
+                <p><strong>示例：</strong> 在 `Customers` 表中插入一条新记录。</p>
+                <pre><button class="copy-btn">复制</button><code>INSERT INTO Customers (CustomerName, City, Country)
+VALUES ('Cardinal', 'Stavanger', 'Norway');</code></pre>
+            </section>
+
+            <section id="update">
+                <h2>UPDATE 语句</h2>
+                <p><code>UPDATE</code> 语句用于修改表中的现有记录。请务必使用 <code>WHERE</code> 子句，否则将更新所有记录！</p>
+                <p><strong>基本语法：</strong></p>
+                <pre><button class="copy-btn">复制</button><code>UPDATE table_name
+SET column1 = value1, column2 = value2, ...
+WHERE condition;</code></pre>
+                <p><strong>示例：</strong> 更新 `CustomerID` 为 1 的客户的联系人姓名和城市。</p>
+                <pre><button class="copy-btn">复制</button><code>UPDATE Customers
+SET ContactName = 'Alfred Schmidt', City = 'Frankfurt'
+WHERE CustomerID = 1;</code></pre>
+            </section>
+
+            <section id="delete">
+                <h2>DELETE 语句</h2>
+                <p><code>DELETE</code> 语句用于删除表中的现有记录。请务必使用 <code>WHERE</code> 子句，否则将删除所有记录！</p>
+                <p><strong>基本语法：</strong></p>
+                <pre><button class="copy-btn">复制</button><code>DELETE FROM table_name WHERE condition;</code></pre>
+                <p><strong>示例：</strong> 从 `Customers` 表中删除客户名为 'Alfreds Futterkiste' 的记录。</p>
+                <pre><button class="copy-btn">复制</button><code>DELETE FROM Customers WHERE CustomerName='Alfreds Futterkiste';</code></pre>
+            </section>
+
+            <section id="where">
+                <h2>WHERE 子句</h2>
+                <p><code>WHERE</code> 子句用于筛选记录。它用于提取满足指定条件的记录。</p>
+                <p><strong>基本语法：</strong></p>
+                <pre><button class="copy-btn">复制</button><code>SELECT column1, column2, ...
+FROM table_name
+WHERE condition;</code></pre>
+                <p><strong>示例：</strong> 选择所有来自墨西哥（Mexico）的客户。</p>
+                <pre><button class="copy-btn">复制</button><code>SELECT * FROM Customers WHERE Country='Mexico';</code></pre>
+            </section>
+
+            <section id="join">
+                <h2>JOIN 子句</h2>
+                <p><code>JOIN</code> 子句用于根据两个或多个表之间的相关列来合并它们的行。最常见的 JOIN 类型是 <code>INNER JOIN</code>。</p>
+                <p><strong>基本语法 (INNER JOIN)：</strong></p>
+                <pre><button class="copy-btn">复制</button><code>SELECT Orders.OrderID, Customers.CustomerName
+FROM Orders
+INNER JOIN Customers ON Orders.CustomerID = Customers.CustomerID;</code></pre>
+                <p>此示例将 `Orders` 表和 `Customers` 表连接起来，以显示下订单的客户信息。</p>
+            </section>
+        </main>
+    </div>
+
+    <footer>
+        <p>&copy; 2024 MS SQL 教程. 保留所有权利。</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
